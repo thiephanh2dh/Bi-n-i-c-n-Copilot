@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Các công thức biến đổi căn</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- MathJax CDN để hiển thị công thức toán học -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #f9f9f9 0%, #c2e9fb 100%);
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 670px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+      padding: 32px 24px 24px 24px;
+    }
+    h1 {
+      text-align: center;
+      color: #ff0099;
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 1px 1px 6px #f7c5f7;
+    }
+    .copyright {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 22px;
+      font-style: italic;
+    }
+    label, select {
+      font-size: 1.14rem;
+      margin-bottom: 8px;
+    }
+    select {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      background: #f9f9f9;
+      width: 100%;
+      margin-bottom: 16px;
+      font-weight: bold;
+    }
+    .question-box {
+      border: 2px solid #ff0099;
+      border-radius: 10px;
+      background: #f3f0ff;
+      padding: 18px;
+      margin-bottom: 18px;
+      min-height: 80px;
+      font-size: 1.25rem;
+    }
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .choices label {
+      background: #e1ecfa;
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 1.1rem;
+      border: 1px solid #b8eaf9;
+      user-select: none;
+    }
+    .choices input[type="radio"] {
+      margin-right: 10px;
+      accent-color: #ff0099;
+      transform: scale(1.2);
+    }
+    .choices label:hover {
+      background: #ffd6f9;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 26px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      padding: 13px 28px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.18rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 2px 8px rgba(240, 80, 200, 0.12);
+      letter-spacing: 1px;
+    }
+    #nextBtn {
+      background: #ff1e35;
+      color: white;
+      border: 2px solid #da0e24;
+      margin: 0 auto;
+      display: block;
+      box-shadow: 0 2px 12px #fd8aa2;
+    }
+    #checkBtn {
+      background: #00c1d4;
+      color: white;
+      border: 2px solid #00a2b2;
+    }
+    #resetBtn {
+      background: #f5c518;
+      color: #4e3e0b;
+      border: 2px solid #d6ab10;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .stats {
+      text-align: center;
+      font-size: 1.16rem;
+      margin: 18px 0 10px 0;
+    }
+    .solution {
+      background: #e6ffe6;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 1.1rem;
+      color: #094d17;
+      margin-bottom: 10px;
+      border-left: 6px solid #47c747;
+      display: none;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 12px 3vw; }
+      h1 { font-size: 1.5rem; }
+      .question-box { font-size: 1.1rem; }
+      .btn { font-size: 1rem; padding: 10px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Các công thức biến đổi căn</h1>
+    <div class="copyright">Thiết kế: Thiệp-Hạnh-Đoan Hùng 2025</div>
+    <label for="topicSelect"><strong>Chọn nội dung ôn tập:</strong></label>
+    <select id="topicSelect">
+      <option value="random">Ngẫu nhiên (toàn bộ)</option>
+      <option value="sqrtProduct">Căn bậc hai của một tích</option>
+      <option value="sqrtQuotient">Căn bậc hai của một thương</option>
+      <option value="multiplySqrt">Nhân hai căn bậc hai</option>
+      <option value="divideSqrt">Chia hai căn bậc hai</option>
+      <option value="factorOut">Đưa thừa số ra ngoài dấu căn</option>
+      <option value="factorIn">Đưa thừa số vào trong dấu căn</option>
+      <option value="compareSqrt">So sánh hai căn bậc hai</option>
+      <option value="domainSqrt">Điều kiện xác định căn bậc hai</option>
+      <option value="rationalize">Trục căn thức ở mẫu</option>
+      <option value="wordProblem">Bài toán có lời văn liên quan đến căn bậc hai</option>
+    </select>
+    <div class="stats" id="stats"></div>
+    <div class="question-box" id="questionBox"></div>
+    <form class="choices" id="choices"></form>
+    <div class="btn-group">
+      <button id="nextBtn" class="btn">Câu tiếp theo</button>
+      <button id="checkBtn" class="btn">Kiểm tra kết quả</button>
+      <button id="resetBtn" class="btn">Làm lại ván mới</button>
+    </div>
+    <div class="solution" id="solution"></div>
+  </div>
+  <script>
+    // Sử dụng MathJax để hiện công thức đẹp
+    function renderMath() {
+      if (window.MathJax) MathJax.typesetPromise();
+    }
+
+    // Data: sinh câu hỏi cho từng chủ đề
+    // Mỗi câu hỏi: {question, choices[4], correct, solution}
+    // Mỗi chủ đề là 1 hàm sinh câu hỏi ngẫu nhiên
+    // Đảm bảo không bị trùng lặp trong 1 ván chơi (theo bộ nhớ mã hóa câu)
+
+    // Tiện ích toán học: random số, căn, phân số, ...
+    function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        let j = randInt(0, i);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
+    // Bộ sinh câu hỏi cho từng chủ đề
+    const generators = {
+      sqrtProduct: () => {
+        // Dạng: \(\sqrt{a \times b} = ?\)
+        let a = randInt(2, 9), b = randInt(2, 9);
+        let question = `\\(\\sqrt{${a} \\times ${b}}\\) bằng:`;
+        let correct = `\\(\\sqrt{${a * b}}\\)`;
+        let choices = [
+          `\\(\\sqrt{${a}} \\times \\sqrt{${b}}\\)`,
+          `\\(\\sqrt{${a * b}}\\)`,
+          `\\(\\sqrt{${a + b}}\\)`,
+          `\\(\\sqrt{${a}} + \\sqrt{${b}}\\)`
+        ];
+        let solution = `Ta có \\(\\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}\\), với \\(a, b \\geq 0\\).<br>
+        Vậy: \\(\\sqrt{${a} \\times ${b}} = \\sqrt{${a}} \\times \\sqrt{${b}} = ${Math.sqrt(a).toFixed(2)} \\times ${Math.sqrt(b).toFixed(2)} = ${Math.sqrt(a * b).toFixed(2)}\\).`;
+        return { question, choices, correct: choices[0], solution };
+      },
+      sqrtQuotient: () => {
+        // Dạng: \(\sqrt{a / b}\)
+        let a = randInt(10, 81), b = randInt(2, 9);
+        let question = `\\(\\sqrt{\\dfrac{${a}}{${b}}}\\) bằng:`;
+        let choices = [
+          `\\(\\dfrac{\\sqrt{${a}}}{\\sqrt{${b}}}\\)`,
+          `\\(\\sqrt{${a}} \\div \\sqrt{${b}}\\)`,
+          `\\(\\sqrt{${a / b}}\\)`,
+          `\\(\\sqrt{${a}} \\times \\sqrt{${b}}\\)`
+        ];
+        let solution = `\\(\\sqrt{\\dfrac{a}{b}} = \\dfrac{\\sqrt{a}}{\\sqrt{b}}\\), với \\(a \\geq 0, b > 0\\).<br>
+        Vậy: \\(\\sqrt{\\dfrac{${a}}{${b}}} = \\dfrac{\\sqrt{${a}}}{\\sqrt{${b}}}\\).`;
+        return { question, choices, correct: choices[0], solution };
+      },
+      multiplySqrt: () => {
+        // Dạng: \(\sqrt{a} \times \sqrt{b}\)
+        let a = randInt(2, 12), b = randInt(2, 12);
+        let question = `Tính: \\(\\sqrt{${a}} \\times \\sqrt{${b}}\\)`;
+        let choices = [
+          `\\(\\sqrt{${a * b}}\\)`,
+          `\\(\\sqrt{${a}} + \\sqrt{${b}}\\)`,
+          `\\(\\sqrt{${a + b}}\\)`,
+          `\\(\\sqrt{${a}} \\div \\sqrt{${b}}\\)`
+        ];
+        let solution = `\\(\\sqrt{a} \\times \\sqrt{b} = \\sqrt{a \\times b}\\)<br>
+        Vậy: \\(\\sqrt{${a}} \\times \\sqrt{${b}} = \\sqrt{${a * b}} = ${Math.sqrt(a * b).toFixed(2)}\\)`;
+        return { question, choices, correct: choices[0], solution };
+      },
+      divideSqrt: () => {
+        // Dạng: \(\sqrt{a} / \sqrt{b}\)
+        let a = randInt(5, 81), b = randInt(2, 8);
+        let question = `Tính: \\(\\dfrac{\\sqrt{${a}}}{\\sqrt{${b}}}\\)`;
+        let choices = [
+          `\\(\\sqrt{\\dfrac{${a}}{${b}}}\\)`,
+          `\\(\\sqrt{${a + b}}\\)`,
+          `\\(\\sqrt{${a}} \\times \\sqrt{${b}}\\)`,
+          `\\(\\sqrt{${a}} + \\sqrt{${b}}\\)`
+        ];
+        let solution = `\\(\\dfrac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\dfrac{a}{b}}\\), với \\(b > 0\\).<br>
+        Vậy: \\(\\dfrac{\\sqrt{${a}}}{\\sqrt{${b}}} = \\sqrt{\\dfrac{${a}}{${b}}}\\)`;
+        return { question, choices, correct: choices[0], solution };
+      },
+      factorOut: () => {
+        // Đưa thừa số ra ngoài dấu căn: \(\sqrt{a^2 \times b} = a\sqrt{b}\)
+        let a = randInt(2, 7), b = randInt(2, 13);
+        let question = `Đưa thừa số ra ngoài dấu căn: \\(\\sqrt{${a * a} \\times ${b}}\\)`;
+        let choices = [
+          `\\(${a}\\sqrt{${b}}\\)`,
+          `\\(${a * a}\\sqrt{${b}}\\)`,
+          `\\(\\sqrt{${a}} \\times \\sqrt{${b}}\\)`,
+          `\\(${b}\\sqrt{${a}}\\)`
+        ];
+        let solution = `\\(\\sqrt{a^2 \\times b} = a\\sqrt{b}\\)<br>
+        Vậy: \\(\\sqrt{${a * a} \\times ${b}} = ${a}\\sqrt{${b}}\\)`;
+        return { question, choices, correct: choices[0], solution };
+      },
+      factorIn: () => {
+        // Đưa vào trong dấu căn: \(a\sqrt{b} = \sqrt{a^2b}\)
+        let a = randInt(2, 9), b = randInt(2, 11);
+        let question = `Đưa thừa số vào trong dấu căn: \\(${a}\\sqrt{${b}}\\)`;
+        let choices = [
+          `\\(\\sqrt{${a * a * b}}\\)`,
+          `\\(\\sqrt{${a + b}}\\)`,
+          `\\(\\sqrt{${a}} \\times \\sqrt{${b}}\\)`,
+          `\\(${a * b}\\sqrt{${a}}\\)`
+        ];
+        let solution = `\\(a\\sqrt{b} = \\sqrt{a^2b}\\)<br>
+        Vậy: \\(${a}\\sqrt{${b}} = \\sqrt{${a * a * b}}\\)`;
+        return { question, choices, correct: choices[0], solution };
+      },
+      compareSqrt: () => {
+        // So sánh hai căn
+        let a = randInt(10, 99), b = randInt(10, 99);
+        let sign = a > b ? ">" : a < b ? "<" : "=";
+        let question = `So sánh: \\(\\sqrt{${a}}\\) và \\(\\sqrt{${b}}\\)`;
+        let choices = [
+          `\\(\\sqrt{${a}} ${sign} \\sqrt{${b}}\\)`,
+          `\\(\\sqrt{${a}} = \\sqrt{${b}}\\)`,
+          `\\(\\sqrt{${a}} < \\sqrt{${b}}\\)`,
+          `\\(\\sqrt{${a}} > \\sqrt{${b}}\\)`
+        ];
+        let solution = `Vì ${a} ${sign} ${b}, nên \\(\\sqrt{${a}} ${sign} \\sqrt{${b}}\\)`;
+        return { question, choices, correct: choices[0], solution };
+      },
+      domainSqrt: () => {
+        // Điều kiện xác định căn
+        let x = randInt(-10, 10), a = randInt(1, 9);
+        let question = `Điều kiện xác định của biểu thức \\(\\sqrt{${a}x + ${x}}\\) là:`;
+        let choices = [
+          `\\(${a}x + ${x} \\geq 0\\)`,
+          `\\(${a}x + ${x} > 0\\)`,
+          `\\(${a}x + ${x} \\leq 0\\)`,
+          `\\(${a}x + ${x} < 0\\)`
+        ];
+        let solution = `Biểu thức \\(\\sqrt{${a}x + ${x}}\\) xác định khi ${a}x + ${x} \\geq 0`;
+        return { question, choices, correct: choices[0], solution };
+      },
+      rationalize: () => {
+        // Trục căn thức ở mẫu
+        let a = randInt(2, 8), b = randInt(2, 8);
+        let question = `Trục căn thức ở mẫu: \\(\\dfrac{1}{\\sqrt{${a}}}\\)`;
+        let choices = [
+          `\\(\\dfrac{\\sqrt{${a}}}{${a}}\\)`,
+          `\\(\\dfrac{1}{\\sqrt{${a}}}\\)`,
+          `\\(\\sqrt{${a}}\\)`,
+          `\\(\\dfrac{1}{a}\\)`
+        ];
+        let solution = `Nhân cả tử và mẫu với \\(\\sqrt{${a}}\\):<br>
+        \\(\\dfrac{1}{\\sqrt{${a}}} = \\dfrac{1 \\times \\sqrt{${a}}}{\\sqrt{${a}} \\times \\sqrt{${a}}} = \\dfrac{\\sqrt{${a}}}{${a}}\\)`;
+        return { question, choices, correct: choices[0], solution };
+      },
+      wordProblem: () => {
+        // Bài toán lời văn đơn giản
+        let a = randInt(4, 25);
+        let question = `Một hình vuông có diện tích là ${a} cm². Độ dài cạnh hình vuông là:`;
+        let choices = [
+          `\\(\\sqrt{${a}}\\) cm`,
+          `\\(${a}\\) cm`,
+          `\\(\\sqrt{${a}}\\) m`,
+          `\\(${a * a}\\) cm`
+        ];
+        let solution = `Cạnh hình vuông là \\(\\sqrt{S}\\), với S là diện tích.<br>
+        Vậy: \\(\\sqrt{${a}}\\) cm`;
+        return { question, choices, correct: choices[0], solution };
+      }
+    };
+
+    // Sinh câu hỏi ngẫu nhiên toàn bộ chủ đề
+    function randomQuestion() {
+      let keys = Object.keys(generators);
+      let k = keys[randInt(0, keys.length - 1)];
+      return generators[k]();
+    }
+
+    // Quản lý trạng thái ván chơi
+    let total = 0, correctCount = 0, wrongCount = 0;
+    let askedQuestions = new Set();
+    let current, currentTopic = "random";
+    function makeQuestion() {
+      let q;
+      let gen = currentTopic === "random" ? randomQuestion : generators[currentTopic];
+      let loopBreaker = 0;
+      do {
+        q = gen();
+        loopBreaker++;
+        // Mã hóa câu hỏi bằng nội dung và đáp án
+      } while (askedQuestions.has(q.question + "|" + q.correct) && loopBreaker < 20);
+      askedQuestions.add(q.question + "|" + q.correct);
+      return q;
+    }
+
+    function showQuestion() {
+      current = makeQuestion();
+      document.getElementById('questionBox').innerHTML = current.question;
+      let chs = [...current.choices];
+      shuffle(chs);
+      let form = document.getElementById('choices');
+      form.innerHTML = '';
+      chs.forEach((choice, i) => {
+        let id = "choice" + i;
+        form.innerHTML += `<label><input type="radio" name="choice" id="${id}" value="${choice}"> <span>${choice}</span></label>`;
+      });
+      document.getElementById('solution').style.display = 'none';
+      renderMath();
+    }
+
+    function updateStats() {
+      let stats = `Tổng số câu: <b>${total}</b> | Đúng: <b style="color:green">${correctCount}</b> | Sai: <b style="color:red">${wrongCount}</b>
+        | Tỉ lệ đúng: <b>${total ? Math.round(correctCount * 100 / total) : 0}%</b>`;
+      document.getElementById('stats').innerHTML = stats;
+    }
+
+    // Xử lý nút kiểm tra kết quả
+    document.getElementById('checkBtn').onclick = function(e) {
+      e.preventDefault();
+      let checked = document.querySelector('input[name="choice"]:checked');
+      if (!checked) { alert("Bạn cần chọn một đáp án!"); return; }
+      total++;
+      let isCorrect = checked.value === current.correct;
+      if (isCorrect) correctCount++; else wrongCount++;
+      updateStats();
+      let solutionDiv = document.getElementById('solution');
+      solutionDiv.style.display = 'block';
+      solutionDiv.innerHTML = (isCorrect ? "<b style='color:green'>Đúng!</b>" : "<b style='color:red'>Sai!</b>") + "<br>Lời giải:<br>" + current.solution;
+      renderMath();
+    };
+
+    // Nút câu tiếp theo
+    document.getElementById('nextBtn').onclick = function(e) {
+      e.preventDefault();
+      showQuestion();
+    };
+
+    // Nút làm lại
+    document.getElementById('resetBtn').onclick = function(e) {
+      e.preventDefault();
+      total = correctCount = wrongCount = 0;
+      askedQuestions.clear();
+      updateStats();
+      showQuestion();
+    };
+
+    // Đổi chủ đề
+    document.getElementById('topicSelect').onchange = function(e) {
+      currentTopic = this.value;
+      askedQuestions.clear();
+      total = correctCount = wrongCount = 0;
+      updateStats();
+      showQuestion();
+    };
+
+    // Khởi tạo ban đầu
+    window.onload = function() {
+      updateStats();
+      showQuestion();
+    };
+  </script>
+</body>
+</html>
